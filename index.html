@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tela de Login</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Login</h1>
+
+    <div class="campo">
+      <label>Email</label>
+
+      <input 
+        type="text" 
+        id="email" 
+        placeholder="Digite seu email"
+      >
+    </div>
+
+    <div class="campo">
+      <label>Senha</label>
+
+      <div class="senha-area">
+
+        <input 
+          type="password" 
+          id="senha" 
+          placeholder="Digite sua senha"
+        >
+
+        <button id="mostrarSenha">
+          👁
+        </button>
+
+      </div>
+    </div>
+
+    <button class="btn-login" id="entrar">
+      Entrar
+    </button>
+
+    <p id="mensagem"></p>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
