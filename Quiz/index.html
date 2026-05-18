@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Interativo</title>
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container{
+      background: white;
+      width: 500px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .progresso{
+      width: 100%;
+      height: 10px;
+      background: #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .barra{
+      height: 100%;
+      width: 0%;
+      background: #4caf50;
+      transition: 0.3s;
+    }
+
+    .pergunta{
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    .opcoes button{
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #eee;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 16px;
+    }
+
+    .opcoes button:hover{
+      background: #dcdcdc;
+    }
+
+    .btn-proxima{
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #2196f3;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .btn-proxima:hover{
+      background: #1976d2;
+    }
+
+    .resultado{
+      text-align: center;
+    }
+
+    .resultado h2{
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .resultado p{
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Quiz de Programação</h1>
+
+    <!-- Barra de progresso -->
+    <div class="progresso">
+      <div class="barra" id="barra"></div>
+    </div>
+
+    <!-- Área do quiz -->
+    <div id="quiz">
+
+      <div class="pergunta" id="pergunta"></div>
+
+      <div class="opcoes" id="opcoes"></div>
+
+      <button class="btn-proxima" id="proxima">
+        Próxima
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // Perguntas do quiz
+    const perguntas = [
+
+      {
+        pergunta: "Qual linguagem é usada para estruturar páginas web?",
+        opcoes: ["CSS", "JavaScript", "HTML", "Python"],
+        resposta: "HTML"
+      },
+
+      {
+        pergunta: "Qual linguagem é usada para estilizar páginas?",
+        opcoes: ["CSS", "C++", "Java", "PHP"],
+        resposta: "CSS"
+      },
+
+      {
+        pergunta: "Qual linguagem adiciona interatividade ao site?",
+        opcoes: ["HTML", "JavaScript", "SQL", "C#"],
+        resposta: "JavaScript"
+      },
+
+      {
+        pergunta: "Qual tag cria um título no HTML?",
+        opcoes: ["<h1>", "<div>", "<p>", "<img>"],
+        resposta: "<h1>"
+      },
+
+      {
+        pergunta: "Qual símbolo é usado para comentário em JavaScript?",
+        opcoes: ["//", "<!-- -->", "**", "##"],
+        resposta: "//"
+      }
+
+    ];
+
+    const perguntaElemento = document.getElementById("pergunta");
+    const opcoesElemento = document.getElementById("opcoes");
+    const botaoProxima = document.getElementById("proxima");
+    const barra = document.getElementById("barra");
+    const quiz = document.getElementById("quiz");
+
+    let perguntaAtual = 0;
+    let pontuacao = 0;
+    let respostaSelecionada = "";
+
+    // Mostrar pergunta
+    function carregarPergunta(){
+
+      const pergunta = perguntas[perguntaAtual];
+
+      perguntaElemento.textContent = pergunta.pergunta;
+
+      opcoesElemento.innerHTML = "";
+
+      pergunta.opcoes.forEach(opcao => {
+
+        const botao = document.createElement("button");
+
+        botao.textContent = opcao;
+
+        botao.addEventListener("click", () => {
+
+          respostaSelecionada = opcao;
+
+          // Remove destaque antigo
+          document.querySelectorAll(".opcoes button")
+            .forEach(btn => {
+              btn.style.background = "#eee";
+            });
+
+          // Destaca resposta escolhida
+          botao.style.background = "#90caf9";
+        });
+
+        opcoesElemento.appendChild(botao);
+
+      });
+
+      atualizarBarra();
+    }
+
+    // Barra de progresso
+    function atualizarBarra(){
+
+      const progresso =
+        (perguntaAtual / perguntas.length) * 100;
+
+      barra.style.width = progresso + "%";
+    }
+
+    // Próxima pergunta
+    botaoProxima.addEventListener("click", () => {
+
+      if(respostaSelecionada === ""){
+        alert("Escolha uma resposta!");
+        return;
+      }
+
+      // Verifica acerto
+      if(respostaSelecionada === perguntas[perguntaAtual].resposta){
+        pontuacao++;
+      }
+
+      perguntaAtual++;
+      respostaSelecionada = "";
+
+      // Final do quiz
+      if(perguntaAtual < perguntas.length){
+
+        carregarPergunta();
+
+      }else{
+
+        mostrarResultado();
+
+      }
+
+    });
+
+    // Resultado final
+    function mostrarResultado(){
+
+      barra.style.width = "100%";
+
+      let mensagem = "";
+
+      if(pontuacao === 5){
+        mensagem = "Excelente! Você mandou muito bem 👏";
+      }
+      else if(pontuacao >= 3){
+        mensagem = "Bom trabalho! 👍";
+      }
+      else{
+        mensagem = "Você precisa estudar mais 📚";
+      }
+
+      quiz.innerHTML = `
+        <div class="resultado">
+          <h2>Quiz Finalizado!</h2>
+
+          <p>Você acertou ${pontuacao} de ${perguntas.length} perguntas.</p>
+
+          <p>${mensagem}</p>
+        </div>
+      `;
+    }
+
+    // Inicia quiz
+    carregarPergunta();
+
+  </script>
+
+</body>
+</html>

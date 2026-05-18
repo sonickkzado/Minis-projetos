@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora</title>
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container{
+      background: white;
+      width: 320px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      text-align: center;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .visor{
+      width: 100%;
+      height: 60px;
+      border: none;
+      background: #eee;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      padding: 10px;
+      font-size: 24px;
+      text-align: right;
+      outline: none;
+    }
+
+    .botoes{
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button{
+      height: 60px;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover{
+      transform: scale(1.03);
+    }
+
+    .numero{
+      background: #f4f4f4;
+    }
+
+    .operador{
+      background: #ff9800;
+      color: white;
+    }
+
+    .igual{
+      background: #4caf50;
+      color: white;
+    }
+
+    .limpar{
+      background: #f44336;
+      color: white;
+    }
+
+    .historico{
+      margin-top: 20px;
+      background: #fafafa;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .historico h3{
+      margin-bottom: 10px;
+      color: #444;
+      font-size: 16px;
+    }
+
+    .historico p{
+      margin-bottom: 5px;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Calculadora</h1>
+
+    <input type="text" class="visor" id="visor" readonly>
+
+    <div class="botoes">
+      <button class="limpar">C</button>
+      <button class="operador">%</button>
+      <button class="operador">/</button>
+      <button class="operador">*</button>
+
+      <button class="numero">7</button>
+      <button class="numero">8</button>
+      <button class="numero">9</button>
+      <button class="operador">-</button>
+
+      <button class="numero">4</button>
+      <button class="numero">5</button>
+      <button class="numero">6</button>
+      <button class="operador">+</button>
+
+      <button class="numero">1</button>
+      <button class="numero">2</button>
+      <button class="numero">3</button>
+      <button class="igual">=</button>
+
+      <button class="numero">0</button>
+      <button class="numero">.</button>
+    </div>
+
+    <div class="historico">
+      <h3>Histórico</h3>
+      <div id="listaHistorico"></div>
+    </div>
+  </div>
+
+  <script>
+    const visor = document.getElementById("visor");
+    const botoes = document.querySelectorAll("button");
+    const historico = document.getElementById("listaHistorico");
+
+    let conta = "";
+
+    botoes.forEach(botao => {
+
+      botao.addEventListener("click", () => {
+
+        const valor = botao.textContent;
+
+        // Limpar visor
+        if(valor === "C"){
+          conta = "";
+          visor.value = "";
+        }
+
+        // Resultado
+        else if(valor === "="){
+
+          try{
+            const resultado = eval(conta);
+
+            // Mostra resultado
+            visor.value = resultado;
+
+            // Adiciona no histórico
+            const item = document.createElement("p");
+            item.textContent = `${conta} = ${resultado}`;
+            historico.prepend(item);
+
+            conta = resultado.toString();
+
+          }catch{
+            visor.value = "Erro";
+            conta = "";
+          }
+        }
+
+        // Porcentagem
+        else if(valor === "%"){
+          conta += "/100";
+          visor.value = conta;
+        }
+
+        // Outros botões
+        else{
+          conta += valor;
+          visor.value = conta;
+        }
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>

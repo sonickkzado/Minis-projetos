@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tarefas</title>
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container{
+      background: white;
+      width: 400px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .area-input{
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input{
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    button{
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-add{
+      background: #4caf50;
+      color: white;
+    }
+
+    .btn-add:hover{
+      background: #43a047;
+    }
+
+    .filtros{
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    .filtros button{
+      background: #ddd;
+    }
+
+    .filtros button:hover{
+      background: #bbb;
+    }
+
+    ul{
+      list-style: none;
+    }
+
+    li{
+      background: #fafafa;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #ddd;
+    }
+
+    .concluida{
+      text-decoration: line-through;
+      color: gray;
+      background: #e0e0e0;
+    }
+
+    .acoes{
+      display: flex;
+      gap: 5px;
+    }
+
+    .btn-concluir{
+      background: #2196f3;
+      color: white;
+    }
+
+    .btn-excluir{
+      background: #f44336;
+      color: white;
+    }
+
+    .btn-concluir:hover{
+      background: #1976d2;
+    }
+
+    .btn-excluir:hover{
+      background: #d32f2f;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Minha Lista de Tarefas</h1>
+
+    <div class="area-input">
+      <input type="text" id="tarefaInput" placeholder="Digite uma tarefa">
+      <button class="btn-add" id="adicionar">Adicionar</button>
+    </div>
+
+    <div class="filtros">
+      <button onclick="filtrar('todas')">Todas</button>
+      <button onclick="filtrar('concluidas')">Concluídas</button>
+      <button onclick="filtrar('pendentes')">Pendentes</button>
+    </div>
+
+    <ul id="listaTarefas"></ul>
+  </div>
+
+  <script>
+    const input = document.getElementById("tarefaInput");
+    const botaoAdicionar = document.getElementById("adicionar");
+    const lista = document.getElementById("listaTarefas");
+
+    // Adicionar tarefa
+    botaoAdicionar.addEventListener("click", () => {
+
+      if(input.value.trim() === ""){
+        alert("Digite uma tarefa!");
+        return;
+      }
+
+      // Criando os elementos
+      const li = document.createElement("li");
+      const texto = document.createElement("span");
+      texto.textContent = input.value;
+
+      const areaBotoes = document.createElement("div");
+      areaBotoes.classList.add("acoes");
+
+      // Botão concluir
+      const btnConcluir = document.createElement("button");
+      btnConcluir.textContent = "✔";
+      btnConcluir.classList.add("btn-concluir");
+
+      btnConcluir.addEventListener("click", () => {
+        li.classList.toggle("concluida");
+      });
+
+      // Botão excluir
+      const btnExcluir = document.createElement("button");
+      btnExcluir.textContent = "🗑";
+      btnExcluir.classList.add("btn-excluir");
+
+      btnExcluir.addEventListener("click", () => {
+        li.remove();
+      });
+
+      // Montando os elementos
+      areaBotoes.appendChild(btnConcluir);
+      areaBotoes.appendChild(btnExcluir);
+
+      li.appendChild(texto);
+      li.appendChild(areaBotoes);
+
+      lista.appendChild(li);
+
+      // Limpa o input
+      input.value = "";
+    });
+
+    // Função de filtro
+    function filtrar(tipo){
+      const tarefas = document.querySelectorAll("li");
+
+      tarefas.forEach(tarefa => {
+
+        switch(tipo){
+
+          case "todas":
+            tarefa.style.display = "flex";
+            break;
+
+          case "concluidas":
+            tarefa.style.display = tarefa.classList.contains("concluida")
+              ? "flex"
+              : "none";
+            break;
+
+          case "pendentes":
+            tarefa.style.display = !tarefa.classList.contains("concluida")
+              ? "flex"
+              : "none";
+            break;
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
